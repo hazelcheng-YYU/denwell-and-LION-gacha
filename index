@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【典華X老獅說年度大會】幸運扭蛋</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#AC7E52',
+                            light: '#C59A6F',
+                            dark: '#875E37',
+                            deep: '#5C3E20',
+                            bg: '#FBF5EE',
+                            surface: '#F4ECE1',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    animation: {
+                        'shake': 'shake 0.5s ease-in-out infinite',
+                        'drop': 'dropBall 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(-3deg) scale(1.01)' },
+                            '75%': { transform: 'rotate(3deg) scale(1.01)' }
+                        },
+                        dropBall: {
+                            '0%': { transform: 'translateY(-120px) scale(0.3) rotate(0deg)', opacity: '0' },
+                            '50%': { transform: 'translateY(15px) scale(1.1) rotate(180deg)', opacity: '1' },
+                            '70%': { transform: 'translateY(-8px) scale(0.95) rotate(270deg)' },
+                            '100%': { transform: 'translateY(0) scale(1) rotate(360deg)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FBF5EE;
+            color: #4A3A2C;
+            user-select: none;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .pill-shape {
+            background-color: #E8D8C8;
+            border-radius: 9999px;
+            transform: rotate(-45deg);
+            position: absolute;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .pill-shape {
+                max-width: 60vw;
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(172, 126, 82, 0.15);
+            box-shadow: 0 15px 35px rgba(172, 126, 82, 0.08);
+        }
+
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(172, 126, 82, 0.2);
+            box-shadow: 0 25px 50px rgba(92, 62, 32, 0.15);
+        }
+
+        .gacha-globe {
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.98) 0%, rgba(248, 241, 233, 0.6) 60%, rgba(172, 126, 82, 0.15) 100%);
+            border: 6px solid #FFFFFF;
+            box-shadow: inset 0 0 25px rgba(172, 126, 82, 0.15), 0 15px 35px rgba(172, 126, 82, 0.12);
+        }
+
+        .capsule {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inset -3px -3px 6px rgba(0,0,0,0.12), inset 3px 3px 6px rgba(255,255,255,0.9), 0 4px 10px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .capsule::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        input, textarea {
+            user-select: text;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(172, 126, 82, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(172, 126, 82, 0.3);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="font-sans flex flex-col justify-between min-h-screen relative pb-8">
+
+    <div class="bg-pattern">
+        <div class="pill-shape w-48 h-24 md:w-72 md:h-36 -top-10 -right-12 opacity-30 md:opacity-40"></div>
+        <div class="pill-shape w-52 h-24 md:w-80 md:h-36 top-10 -left-28 md:-left-24 opacity-25 md:opacity-35"></div>
+        <div class="pill-shape w-64 h-28 md:w-96 md:h-44 top-1/2 -right-36 md:-right-28 opacity-20 md:opacity-30"></div>
+        <div class="pill-shape w-48 h-20 md:w-72 md:h-32 bottom-12 -left-28 md:-left-20 opacity-30"></div>
+        <div class="pill-shape w-40 h-20 md:w-64 md:h-28 -bottom-10 right-5 md:right-1/4 opacity-30 md:opacity-40"></div>
+    </div>
+
+    <header class="w-full max-w-5xl mx-auto px-4 py-5 flex justify-end items-center z-20 relative">
+        <div class="flex items-center space-x-2">
+            <button id="backpackBtn" onclick="toggleBackpack(true)" class="bg-brand hover:bg-brand-dark text-white active:scale-95 transition px-4 py-2.5 rounded-2xl flex items-center space-x-2 text-xs md:text-sm font-bold shadow-md">
+                <i class="fa-solid fa-box-open text-base"></i>
+                <span class="hidden sm:inline">我的扭蛋盒</span>
+                <span id="backpackBadge" class="bg-white text-brand text-[11px] px-2 py-0.5 rounded-full font-bold hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl mx-auto px-4 flex-1 flex flex-col items-center justify-center z-10 relative">
+        
+        <div class="text-center mb-6 max-w-2xl">
+            <div class="inline-flex items-center space-x-2 bg-brand/10 border border-brand/20 px-3.5 py-1 rounded-full text-brand-deep text-xs font-bold mb-2 shadow-2xs">
+                <i class="fa-solid fa-sparkles text-brand"></i>
+                <span>年度活動限定</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+                【典華X老獅說年度大會】幸運扭蛋
+            </h1>
+            <p class="text-xs sm:text-sm text-brand-deep/80 mt-1.5 font-medium">
+               <!-- 幸運扭蛋下的文字 -->
+            </p>
+        </div>
+
+        <div class="w-full flex flex-col md:flex-row items-center justify-center gap-8 my-2">
+            
+            <div class="relative flex flex-col items-center">
+                
+                <div id="gachaMachine" class="relative w-72 sm:w-80 h-[430px] flex flex-col items-center">
+                    
+                    <div class="w-full h-12 bg-white rounded-t-3xl shadow-md border-b-4 border-brand/20 relative flex items-center justify-center">
+                        <div class="w-16 h-2 bg-brand/20 rounded-full"></div>
+                        <span class="absolute -top-3 px-4 py-0.5 bg-brand text-white font-extrabold text-[11px] rounded-full shadow-md tracking-wider border border-white">
+                            DENWELL X LION
+                        </span>
+                    </div>
+
+                    <div class="relative w-64 sm:w-72 h-64 gacha-globe rounded-full overflow-hidden flex items-center justify-center -mt-1 z-10">
+                        <div class="absolute top-4 left-6 w-16 h-8 bg-white/80 rounded-full blur-xs transform -rotate-45 z-20"></div>
+                        <div id="globeCapsules" class="w-full h-full relative"></div>
+                    </div>
+
+                    <div class="w-72 sm:w-80 h-44 bg-white rounded-b-3xl shadow-xl relative border-2 border-white flex flex-col items-center justify-between p-4 z-20">
+                        
+                        <div class="w-full flex items-center justify-around px-4">
+                            <div class="flex flex-col items-center space-y-1">
+                                <div class="w-3.5 h-9 bg-stone-100 border-2 border-stone-300 rounded-full shadow-inner flex justify-center items-center">
+                                    <div class="w-1 h-5 bg-stone-400"></div>
+                                </div>
+                                <span class="text-[10px] text-stone-400 font-bold">投幣處</span>
+                            </div>
+
+                            <div class="relative group">
+                                <div id="twistHandle" onclick="playGacha()" class="w-20 h-20 bg-brand-bg rounded-full border-4 border-brand/30 shadow-md cursor-pointer flex items-center justify-center active:scale-90 transition-transform duration-300 hover:border-brand">
+                                    <div class="w-14 h-4 bg-brand rounded-full shadow transform group-hover:rotate-45 transition-transform duration-300"></div>
+                                    <div class="absolute w-4 h-14 bg-brand rounded-full shadow transform group-hover:rotate-45 transition-transform duration-300"></div>
+                                    <div class="w-6 h-6 bg-white border-2 border-brand rounded-full z-10 shadow"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col items-center space-y-1">
+                                <div id="statusLight" class="w-5 h-5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981] border-2 border-white"></div>
+                                <span id="statusText" class="text-[10px] text-gray-500 font-bold">READY</span>
+                            </div>
+                        </div>
+
+                        <div class="w-28 h-14 bg-brand-bg border-2 border-brand/20 rounded-t-2xl relative overflow-hidden flex justify-center items-end pb-1 shadow-inner">
+                            <div id="chuteCapsule" class="hidden z-30 cursor-pointer"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button id="spinBtn" onclick="playGacha()" class="mt-6 w-64 py-3.5 bg-brand hover:bg-brand-dark text-white font-black text-base rounded-2xl shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition flex items-center justify-center space-x-2 border border-brand/20">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span id="spinBtnText">開啟幸運扭蛋 (限抽一次)</span>
+                </button>
+                
+                <p id="playedNotice" class="text-xs text-brand-deep font-bold mt-2.5 bg-brand/10 border border-brand/20 px-3 py-1 rounded-full hidden">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> 您已完成抽獎！請至「<i class="fa-solid fa-box-open text-base"></i>我的扭蛋盒」檢視與兌換。
+                </p>
+
+                <p id="soldOutNotice" class="text-xs text-red-700 font-bold mt-2.5 bg-red-50 border border-red-200 px-3 py-1 rounded-full hidden">
+                    <i class="fa-solid fa-circle-exclamation text-red-600 mr-1"></i> 本次活動獎項已全數抽完，感謝參與！
+                </p>
+            </div>
+
+            <div class="w-full max-w-sm flex flex-col space-y-4">
+                
+                <div class="glass-card rounded-3xl p-5 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3 border-b border-brand/15 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-7 h-7 rounded-lg bg-brand/10 text-brand flex items-center justify-center">
+                                <i class="fa-solid fa-gift text-sm"></i>
+                            </div>
+                            <h3 class="font-bold text-base text-gray-900">活動獎項一覽</h3>
+                        </div>
+                    </div>
+
+                    <div id="prizeStockList" class="space-y-2.5"></div>
+
+                    <p class="text-[11px] text-gray-500 mt-3 flex items-start">
+                        <i class="fa-solid fa-circle-info mr-1 text-brand shrink-0 mt-0.5"></i>
+                        <span>抽中實體獎項與餐飲好禮請填寫寄送資料</span>
+                    </p>
+                    <p class="text-[11px] text-gray-500 mt-0 flex items-start">
+                        <i class="fa-solid fa-circle-info mr-1 text-brand shrink-0 mt-0.5"></i>
+                        <span>抽中咖啡券將存於扭蛋盒，如需兌換請出示畫面供門市人員核銷</span>
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 border-l-4 border-l-brand bg-white/95">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2.5 bg-brand-surface text-brand rounded-2xl shrink-0">
+                            <i class="fa-solid fa-ticket text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h4 class="font-bold text-gray-900 text-sm">活動獎項說明</h4>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                每次扭蛋隨機抽出好禮一份，獎項紀錄皆會儲存於右上角「我的扭蛋盒」中供隨時查閱。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Pop-up -->
+    <div id="resultModal" class="fixed inset-0 bg-gray-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-modal w-full max-w-md rounded-3xl p-6 shadow-2xl relative border border-white transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            <div class="text-center">
+                <span class="inline-block px-3.5 py-1 bg-brand-surface text-brand-dark font-bold text-xs rounded-full uppercase tracking-wider border border-brand/20">
+                    Gacha Result
+                </span>
+                <h2 class="text-2xl font-black mt-2 text-gray-900">
+                    恭喜獲得活動好禮！
+                </h2>
+            </div>
+
+            <div class="mt-5 space-y-4">
+                <div class="p-4 rounded-2xl bg-brand-bg/80 border border-brand/20 relative">
+                    <div class="text-xs font-bold text-brand-dark uppercase tracking-wider mb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-gift mr-1"></i> 抽中獎項</span>
+                        <span id="prizeStatusTag" class="text-[10px] bg-brand text-white px-2 py-0.5 rounded font-bold">恭喜中獎</span>
+                    </div>
+
+                    <div class="flex items-center space-x-4 my-2">
+                        <div id="prizeIconContainer" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-inner shrink-0"></div>
+                        <div>
+                            <h3 id="wonPrizeTitle" class="text-base font-bold text-gray-900"></h3>
+                            <p id="wonPrizeDesc" class="text-xs text-gray-600 mt-0.5 leading-tight"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊 A：實體/餐飲寄送獎項填寫表單 -->
+                <div id="shippingFormSection" class="p-4 rounded-2xl bg-white border border-brand/20 shadow-xs space-y-3 hidden">
+                    <div class="text-xs font-bold text-brand-dark uppercase tracking-wider flex items-center justify-between border-b border-brand/10 pb-2">
+                        <span><i class="fa-solid fa-truck-fast mr-1"></i> 收件資訊填寫</span>
+                        <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold">必填</span>
+                    </div>
+
+                    <div class="space-y-2.5 text-left">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">收件人姓名 <span class="text-red-500">*</span></label>
+                            <input type="text" id="shipName" placeholder="請輸入真實姓名" class="w-full px-3 py-2 text-xs bg-brand-bg/50 border border-brand/25 rounded-xl focus:outline-none focus:border-brand text-gray-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">聯絡電話 <span class="text-red-500">*</span></label>
+                            <input type="tel" id="shipPhone" placeholder="例如：0912-345-678" class="w-full px-3 py-2 text-xs bg-brand-bg/50 border border-brand/25 rounded-xl focus:outline-none focus:border-brand text-gray-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">收件地址（含郵遞區號） <span class="text-red-500">*</span></label>
+                            <input type="text" id="shipAddress" placeholder="請輸入完整寄送地址" class="w-full px-3 py-2 text-xs bg-brand-bg/50 border border-brand/25 rounded-xl focus:outline-none focus:border-brand text-gray-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">備註（選填）</label>
+                            <textarea id="shipNote" rows="2" placeholder="如有特殊收件時間或管理室代收需求可填寫於此" class="w-full px-3 py-2 text-xs bg-brand-bg/50 border border-brand/25 rounded-xl focus:outline-none focus:border-brand text-gray-900 resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] text-gray-500 bg-gray-50 p-2.5 rounded-lg border border-gray-200 text-left space-y-0.5">
+                        <p class="font-bold text-gray-700">獎項寄送注意事項：</p>
+                        <p>▸ 請務必確認姓名、電話與收件地址填寫正確，資料送出後恕無法修改。</p>
+                        <p>▸ 獎項僅限寄送台灣本島地區，若因資料填寫錯誤、無人簽收或逾期未領導致退回，視同放棄中獎資格，恕不另行補寄。</p>
+                        <p>▸ 本公司保留修正、暫停或終止本活動之權利。</p>
+                    </div>
+                </div>
+
+                <!-- 區塊 B：CAFEIN 美式咖啡買一送一券 -->
+                <div id="coffeeVoucherSection" class="p-4 rounded-2xl bg-white border border-brand/20 shadow-xs relative hidden">
+                    <div class="text-xs font-bold text-brand-dark uppercase tracking-wider mb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-ticket mr-1"></i> CAFE!N 美式咖啡買一送一券</span>
+                        <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">現場兌換</span>
+                    </div>
+
+                    <p class="text-xs text-gray-600 mb-2">專屬序號：</p>
+
+                    <div class="bg-brand-bg border border-brand/20 rounded-xl p-3 flex items-center justify-between">
+                        <code id="digitalCodeDisplay" class="font-mono text-base font-bold text-brand tracking-wider">DENWELL-2026-XXXX</code>
+                    </div>
+
+                    <div class="mt-2 text-[11px] text-gray-500 bg-gray-50 p-2 rounded-lg border border-gray-200 text-left space-y-0.5">
+                        <p class="font-bold text-gray-700">CAFE!N兌換注意事項：</p>
+                        <p>✦ 僅限「CAFE!N 大直典華門市」現場兌換</p>
+                        <p>✦ 本券適用於購買兩杯大杯(含)以上，且容量、冰熱皆一致之指定飲品，其中一杯由CAFE!N招待</p>
+                        <p>✦ 本券為電子券面，實品以現場為主</p>
+                        <p>✦ 兌換期間至2027/03/31 17:30</p>
+                        <p>✦ 本公司保留修正、暫停或終止本活動之權利</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col space-y-2">
+                <button id="modalActionBtn" onclick="handleModalConfirm()" class="w-full py-3 bg-brand hover:bg-brand-dark text-white font-bold text-sm rounded-xl transition shadow-md">
+                    收下獎項並存入「我的扭蛋盒」
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gacha Box Drawer -->
+    <div id="backpackDrawer" class="fixed inset-0 bg-gray-900/40 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300 flex justify-end">
+        <div class="w-full max-w-md bg-white h-full p-6 flex flex-col shadow-2xl transform translate-x-full transition-transform duration-300">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-box-open text-brand text-xl"></i>
+                    <h2 class="text-xl font-bold text-gray-900">我的扭蛋盒</h2>
+                </div>
+                <button onclick="toggleBackpack(false)" class="text-gray-400 hover:text-gray-700 text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="backpackList" class="flex-1 overflow-y-auto my-4 space-y-4 pr-1"></div>
+
+            <div class="pt-4 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500">
+                <span>CAFE!N核銷請由門市人員點擊</span>
+                <button onclick="toggleBackpack(false)" class="text-brand font-bold">關閉扭蛋盒</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Verification Modal -->
+    <div id="redeemVerifyModal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs z-[60] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+        <div class="glass-modal w-full max-w-sm rounded-3xl p-6 text-center border border-brand/20">
+            <div class="w-12 h-12 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">CAFE!N門市工作人員核銷</h3>
+            
+            <p id="redeemVerifyNotice" class="text-xs text-gray-600 mb-4">
+                請向工作人員出示本畫面！<br><strong class="text-red-600">點擊確認後即完成兌換。</strong>
+            </p>
+
+            <div class="bg-brand-bg p-3 rounded-xl border border-brand/20 mb-4 text-left">
+                <span class="text-[11px] text-gray-500 block">欲兌換項目：</span>
+                <span id="redeemItemTitle" class="text-sm font-bold text-gray-900 block mt-0.5">--</span>
+            </div>
+
+            <div class="flex space-x-2">
+                <button onclick="closeModal('redeemVerifyModal')" class="w-1/2 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition">
+                    取消
+                </button>
+                <button onclick="confirmRedeemAction()" class="w-1/2 py-2.5 bg-brand hover:bg-brand-dark text-white font-bold text-xs rounded-xl shadow-sm transition">
+                    工作人員點擊核銷
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center space-x-2 text-xs font-bold transition-all duration-300 pointer-events-none opacity-0 translate-y-4">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toastMsg">通知訊息</span>
+    </div>
+
+    <script>
+        // --------------------------------------------------
+        // 0. 後端即時庫存 API (貼上你部署的 Google Apps Script 網址)
+        // --------------------------------------------------
+        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbykZEZEc9Wj2bfNM8bXlBczYSfnp_QByL3t3W8or97MaoSiOCPvfqpRgMhe3mLeWzsjhg/exec';
+
+        const PRIZE_META = {
+            lamp: {
+                id: 'lamp',
+                name: '超現實夢境桌燈',
+                type: 'shipping',
+                icon: 'fa-lightbulb',
+                bgColor: 'bg-amber-100',
+                textColor: 'text-amber-800',
+                desc: '恭喜抽中限量好禮！請於下方填寫收件資訊以便為您寄出。'
+            },
+            postcard: {
+                id: 'postcard',
+                name: 'surReal 明信片組',
+                type: 'shipping',
+                icon: 'fa-note-sticky',
+                bgColor: 'bg-orange-100',
+                textColor: 'text-orange-800',
+                desc: '恭喜抽中限量好禮！請於下方填寫收件資訊以便為您寄出。'
+            },
+            dining_voucher: {
+                id: 'dining_voucher',
+                name: '典華餐飲品牌$100元抵用券',
+                type: 'shipping',
+                icon: 'fa-utensils',
+                bgColor: 'bg-rose-100',
+                textColor: 'text-rose-800',
+                desc: '恭喜抽中典華餐飲抵用券！請於下方填寫收件資訊以便為您寄出。'
+            },
+            coffee: {
+                id: 'coffee',
+                name: 'CAFE!N 美式咖啡買一送一券',
+                type: 'coffee',
+                icon: 'fa-mug-hot',
+                bgColor: 'bg-amber-50',
+                textColor: 'text-brand-dark',
+                desc: '憑下方專屬序號，可至CAFE!N大直典華門市享美式咖啡買一送一優惠！'
+            }
+        };
+
+        // 抽獎紀錄以後端試算表為準，手機只記「裝置識別碼」
+        const DEVICE_KEY = 'denwell_gacha_device_id';
+
+        function getDeviceId() {
+            let id = null;
+            try { id = localStorage.getItem(DEVICE_KEY); } catch (e) {}
+            if (!id) {
+                const m = document.cookie.match(new RegExp(DEVICE_KEY + '=([A-Za-z0-9-]+)'));
+                if (m) id = m[1];
+            }
+            if (!id) {
+                id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
+            }
+            // 同時存兩個地方，其中一個被清掉還找得回來
+            try { localStorage.setItem(DEVICE_KEY, id); } catch (e) {}
+            document.cookie = `${DEVICE_KEY}=${id}; max-age=31536000; path=/; SameSite=Lax`;
+            return id;
+        }
+
+        const deviceId = getDeviceId();
+
+        function callApi(action, extra = {}) {
+            const req = { action, deviceId, ...extra };
+            // 網頁由 Apps Script 開啟：直接呼叫後端，不需要網址
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                return new Promise((resolve, reject) => {
+                    google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).api(req);
+                });
+            }
+            // 網頁放在其他地方：用上面的 GAS_API_URL
+            return fetch(GAS_API_URL, { method: 'POST', body: JSON.stringify(req) }).then(r => r.json());
+        }
+
+        let gachaHistory = [];
+        let hasPlayed = false;
+        let isLoading = true;
+        let isSoldOut = false;
+        let isSpinning = false;
+        let isSending = false;
+        let currentWonPrizeType = null;
+        let itemToRedeemId = null;
+
+        function applyRecord(record) {
+            if (!record) {
+                gachaHistory = [];
+                hasPlayed = false;
+            } else {
+                const meta = getPrizeMeta(record.prizeId, record.prizeName);
+                gachaHistory = [{
+                    id: record.code,
+                    date: record.date,
+                    prizeId: record.prizeId,
+                    prizeName: meta.name,
+                    prizeType: meta.type,
+                    shippingSubmitted: Boolean(record.shippingInfo),
+                    shippingInfo: record.shippingInfo,
+                    digitalRedeemed: record.redeemed,
+                    code: record.code,
+                    icon: meta.icon
+                }];
+                hasPlayed = true;
+            }
+            updatePlayStateUI();
+            updateBackpackBadge();
+        }
+
+        function getPrizeMeta(id, name) {
+            return PRIZE_META[id] || {
+                id: id,
+                name: name,
+                type: 'shipping',
+                icon: 'fa-gift',
+                bgColor: 'bg-amber-100',
+                textColor: 'text-amber-800',
+                desc: '恭喜抽中活動好禮！'
+            };
+        }
+
+        function escapeHtml(text) {
+            return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function renderGlobeCapsules() {
+            const container = document.getElementById('globeCapsules');
+            container.innerHTML = '';
+            
+            const capsuleStyles = [
+                'bg-gradient-to-tr from-[#AC7E52] to-[#875E37]',
+                'bg-gradient-to-tr from-amber-300 to-amber-600',
+                'bg-gradient-to-tr from-stone-200 to-stone-400',
+                'bg-gradient-to-tr from-orange-300 to-amber-700',
+                'bg-gradient-to-tr from-amber-200 to-amber-500',
+                'bg-gradient-to-tr from-amber-600 to-stone-700',
+                'bg-gradient-to-tr from-amber-100 to-orange-300'
+            ];
+
+            const positions = [
+                {x: 40, y: 150},  {x: 100, y: 155}, {x: 160, y: 150},
+                {x: 25, y: 105},  {x: 85, y: 100},  {x: 140, y: 95},  {x: 195, y: 100},
+                {x: 45, y: 50},   {x: 105, y: 45},  {x: 165, y: 50},
+                {x: 80, y: 12},   {x: 135, y: 15}
+            ];
+
+            positions.forEach((pos, idx) => {
+                const capsule = document.createElement('div');
+                const colorClass = capsuleStyles[idx % capsuleStyles.length];
+                
+                capsule.className = `capsule ${colorClass}`;
+                capsule.style.left = `${pos.x}px`;
+                capsule.style.top = `${pos.y}px`;
+                capsule.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg)`;
+                
+                container.appendChild(capsule);
+            });
+        }
+
+        window.onload = async function() {
+            renderGlobeCapsules();
+            renderPrizeList();
+            updatePlayStateUI();
+            await loadMyRecord();
+        };
+
+        // 每次開啟畫面，先向後端查這個裝置抽過沒
+        async function loadMyRecord() {
+            isLoading = true;
+            updatePlayStateUI();
+            try {
+                const [mine, status] = await Promise.all([
+                    callApi('mine'),
+                    callApi('status')
+                ]);
+                if (!mine.ok || !status.ok) throw new Error(mine.message || status.message);
+                isSoldOut = Boolean(status.soldOut);
+                isLoading = false;
+                applyRecord(mine.record);
+                renderPrizeList();
+            } catch (err) {
+                showToast('讀取紀錄失敗：' + (err && err.message), 'fa-triangle-exclamation');
+                setTimeout(loadMyRecord, 4000);
+            }
+        }
+
+        function updatePlayStateUI() {
+            const spinBtn = document.getElementById('spinBtn');
+            const spinBtnText = document.getElementById('spinBtnText');
+            const playedNotice = document.getElementById('playedNotice');
+            const soldOutNotice = document.getElementById('soldOutNotice');
+            const statusLight = document.getElementById('statusLight');
+            const statusText = document.getElementById('statusText');
+
+            playedNotice.classList.add('hidden');
+            soldOutNotice.classList.add('hidden');
+
+            if (isLoading) {
+                spinBtn.disabled = true;
+                spinBtn.className = 'mt-6 w-64 py-3.5 bg-gray-200 text-gray-500 font-bold text-base rounded-2xl shadow-inner cursor-not-allowed border border-gray-300';
+                spinBtnText.textContent = '讀取中…';
+                statusText.textContent = 'LOADING';
+            } else if (isSoldOut && !hasPlayed) {
+                spinBtn.disabled = true;
+                spinBtn.className = 'mt-6 w-64 py-3.5 bg-gray-200 text-gray-500 font-bold text-base rounded-2xl shadow-inner cursor-not-allowed border border-gray-300';
+                spinBtnText.textContent = '獎項已全數抽完';
+                soldOutNotice.classList.remove('hidden');
+                statusLight.className = 'w-5 h-5 rounded-full bg-red-500 border-2 border-white';
+                statusText.textContent = 'SOLD OUT';
+            } else if (hasPlayed) {
+                spinBtn.disabled = true;
+                spinBtn.className = 'mt-6 w-64 py-3.5 bg-gray-200 text-gray-500 font-bold text-base rounded-2xl shadow-inner cursor-not-allowed border border-gray-300';
+                spinBtnText.textContent = '已完成本次抽獎';
+                playedNotice.classList.remove('hidden');
+                statusLight.className = 'w-5 h-5 rounded-full bg-gray-400 border-2 border-white';
+                statusText.textContent = 'LOCKED';
+            } else {
+                spinBtn.disabled = false;
+                spinBtn.className = 'mt-6 w-64 py-3.5 bg-brand hover:bg-brand-dark text-white font-black text-base rounded-2xl shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition flex items-center justify-center space-x-2 border border-brand/20';
+                spinBtnText.textContent = '開啟幸運扭蛋 (限抽一次)';
+                statusLight.className = 'w-5 h-5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981] border-2 border-white';
+                statusText.textContent = 'READY';
+            }
+        }
+
+        function renderPrizeList() {
+            const list = document.getElementById('prizeStockList');
+            list.innerHTML = '';
+
+            Object.values(PRIZE_META).forEach(prize => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-white border border-brand/10';
+
+                const badgeHtml = isSoldOut
+                    ? `<span class="text-[10px] font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full border border-gray-200">已全數抽完</span>`
+                    : `<span class="text-[10px] font-bold text-brand bg-brand-surface px-2.5 py-1 rounded-full border border-brand/15"><i class="fa-solid fa-fire text-amber-600 mr-0.5"></i> 熱烈抽獎中</span>`;
+
+                item.innerHTML = `
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-8 h-8 rounded-lg ${prize.bgColor} ${prize.textColor} flex items-center justify-center text-xs">
+                            <i class="fa-solid ${prize.icon}"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-gray-900 block">${prize.name}</span>
+                        </div>
+                    </div>
+                    <div>${badgeHtml}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        async function playGacha() {
+            if (isLoading) return;
+
+            if (hasPlayed) {
+                showToast('您已完成本次幸運扭蛋！請至扭蛋盒查看紀錄', 'fa-circle-info');
+                toggleBackpack(true);
+                return;
+            }
+          //獎項抽完跳出的文字
+            if (isSoldOut) {
+                showToast('本次活動獎項已全數抽完！', 'fa-circle-exclamation');
+                return;
+            }
+
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const handle = document.getElementById('twistHandle');
+            const machine = document.getElementById('gachaMachine');
+            
+            handle.style.transform = 'rotate(360deg)';
+            machine.classList.add('animate-shake');
+
+            const capsules = document.querySelectorAll('#globeCapsules .capsule');
+            capsules.forEach(cap => {
+                const randomX = Math.floor(Math.random() * 180) + 20;
+                const randomY = Math.floor(Math.random() * 160) + 10;
+                const randomDeg = Math.floor(Math.random() * 720) - 360;
+                cap.style.left = `${randomX}px`;
+                cap.style.top = `${randomY}px`;
+                cap.style.transform = `rotate(${randomDeg}deg) scale(1.15)`;
+            });
+
+            let drawResult = null;
+            try {
+                drawResult = await callApi('draw');
+            } catch (err) {
+                machine.classList.remove('animate-shake');
+                handle.style.transform = 'rotate(0deg)';
+                isSpinning = false;
+                showToast('網路連線異常，正在確認抽獎結果…', 'fa-triangle-exclamation');
+                loadMyRecord();
+                return;
+            }
+
+            setTimeout(() => {
+                capsules.forEach(cap => {
+                    const randomX = Math.floor(Math.random() * 170) + 25;
+                    const randomY = Math.floor(Math.random() * 150) + 15;
+                    const randomDeg = Math.floor(Math.random() * 360);
+                    cap.style.left = `${randomX}px`;
+                    cap.style.top = `${randomY}px`;
+                    cap.style.transform = `rotate(${randomDeg}deg) scale(1)`;
+                });
+            }, 300);
+
+            setTimeout(() => {
+                machine.classList.remove('animate-shake');
+                handle.style.transform = 'rotate(0deg)';
+
+                if (!drawResult || !drawResult.ok) {
+                    isSpinning = false;
+                    showToast('抽獎系統忙碌中，請再試一次', 'fa-triangle-exclamation');
+                    return;
+                }
+              //獎項抽完跳出的文字
+                if (drawResult.soldOut) {
+                    isSoldOut = true;
+                    renderPrizeList();
+                    updatePlayStateUI();
+                    isSpinning = false;
+                    showToast('本次活動獎項已全數抽完！', 'fa-circle-exclamation');
+                    return;
+                }
+
+                dropCapsuleAnimation(drawResult.record);
+            }, 800);
+        }
+
+        function dropCapsuleAnimation(prizeData) {
+            const chute = document.getElementById('chuteCapsule');
+            chute.classList.remove('hidden');
+            chute.className = 'z-30 cursor-pointer animate-drop';
+            
+            chute.innerHTML = `
+                <div class="capsule w-11 h-11 bg-gradient-to-tr from-[#AC7E52] to-[#5C3E20] shadow-md"></div>
+            `;
+
+            setTimeout(() => {
+                finalizeDraw(prizeData);
+                chute.classList.add('hidden');
+                isSpinning = false;
+            }, 650);
+        }
+
+        function finalizeDraw(record) {
+            applyRecord(record);
+            displayResultModal(getPrizeMeta(record.prizeId, record.prizeName), record.code);
+        }
+
+        function displayResultModal(wonPrize, code) {
+            currentWonPrizeType = wonPrize.type;
+            const modal = document.getElementById('resultModal');
+            
+            const iconContainer = document.getElementById('prizeIconContainer');
+            const titleEl = document.getElementById('wonPrizeTitle');
+            const descEl = document.getElementById('wonPrizeDesc');
+            const shippingSection = document.getElementById('shippingFormSection');
+            const coffeeSection = document.getElementById('coffeeVoucherSection');
+            const actionBtn = document.getElementById('modalActionBtn');
+
+            iconContainer.className = `w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-inner shrink-0 ${wonPrize.bgColor} ${wonPrize.textColor}`;
+            iconContainer.innerHTML = `<i class="fa-solid ${wonPrize.icon}"></i>`;
+            
+            titleEl.textContent = wonPrize.name;
+            descEl.textContent = wonPrize.desc;
+
+            if (wonPrize.type === 'shipping') {
+                shippingSection.classList.remove('hidden');
+                coffeeSection.classList.add('hidden');
+                actionBtn.textContent = '確認送出寄送資料並存入扭蛋盒';
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 90,
+                        spread: 75,
+                        origin: { y: 0.6 }
+                    });
+                }
+            } else {
+                shippingSection.classList.add('hidden');
+                coffeeSection.classList.remove('hidden');
+                document.getElementById('digitalCodeDisplay').textContent = code;
+                actionBtn.textContent = '收下獎項並存入「我的扭蛋盒」';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.children[0].classList.remove('scale-95');
+            }, 10);
+        }
+
+        async function handleModalConfirm() {
+            if (currentWonPrizeType === 'shipping') {
+                const name = document.getElementById('shipName').value.trim();
+                const phone = document.getElementById('shipPhone').value.trim();
+                const address = document.getElementById('shipAddress').value.trim();
+                const note = document.getElementById('shipNote').value.trim();
+
+                if (!name || !phone || !address) {
+                    showToast('請完整填寫收件人姓名、電話與地址！', 'fa-triangle-exclamation');
+                    return;
+                }
+                if (isSending) return;
+                isSending = true;
+                showToast('資料送出中…', 'fa-circle-info');
+
+                try {
+                    const data = await callApi('ship', { name, phone, address, note });
+                    if (!data.ok) throw new Error(data.message);
+                    applyRecord(data.record);
+                } catch (err) {
+                    showToast('送出失敗，請再按一次', 'fa-triangle-exclamation');
+                    return;
+                } finally {
+                    isSending = false;
+                }
+                showToast('寄送資料已送出並存入扭蛋盒！', 'fa-circle-check');
+            }
+
+            closeModal('resultModal');
+            setTimeout(() => {
+                toggleBackpack(true);
+            }, 300);
+        }
+
+        function toggleBackpack(show) {
+            const drawer = document.getElementById('backpackDrawer');
+            if (show) {
+                renderBackpackList();
+                drawer.classList.remove('hidden');
+                setTimeout(() => {
+                    drawer.classList.remove('opacity-0');
+                    drawer.children[0].classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                drawer.children[0].classList.add('translate-x-full');
+                drawer.classList.add('opacity-0');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        function renderBackpackList() {
+            const container = document.getElementById('backpackList');
+
+            if (gachaHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fa-solid fa-box-open text-4xl mb-2 block"></i>
+                        <p class="text-xs">扭蛋盒內尚無紀錄</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = gachaHistory.map(record => {
+                if (record.prizeType === 'shipping') {
+                    const info = record.shippingInfo;
+                    return `
+                        <div class="p-4 bg-brand-bg rounded-2xl border border-brand/20 space-y-3">
+                            <div class="flex justify-between items-center text-xs border-b border-brand/10 pb-2">
+                                <span class="text-gray-500">${record.date}</span>
+                                <span class="text-brand font-bold">抽獎紀錄</span>
+                            </div>
+
+                            <div class="p-3 bg-white rounded-xl border border-brand/10 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2.5">
+                                        <i class="fa-solid ${record.icon} text-brand text-sm shrink-0"></i>
+                                        <div>
+                                            <span class="text-xs font-bold text-gray-900 block">${record.prizeName}</span>
+                                            <span class="text-[10px] text-gray-400">序號：${record.code}</span>
+                                        </div>
+                                    </div>
+                                    ${record.shippingSubmitted
+                                        ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-lg">已填寫寄送資料</span>`
+                                        : `<button onclick="reopenShippingModal('${record.id}')" class="px-3 py-1 bg-brand hover:bg-brand-dark text-white text-xs font-bold rounded-lg transition">填寫寄送資料</button>`
+                                    }
+                                </div>
+
+                                ${info ? `
+                                    <div class="bg-brand-bg/60 p-2.5 rounded-lg border border-brand/15 text-[11px] text-gray-700 space-y-1">
+                                        <p><span class="text-gray-500 font-bold">收件人：</span>${escapeHtml(info.name)}</p>
+                                        <p><span class="text-gray-500 font-bold">電話：</span>${escapeHtml(info.phone)}</p>
+                                        <p><span class="text-gray-500 font-bold">地址：</span>${escapeHtml(info.address)}</p>
+                                        ${info.note ? `<p><span class="text-gray-500 font-bold">備註：</span>${escapeHtml(info.note)}</p>` : ''}
+                                    </div>
+                                ` : ''}
+
+                                <div class="text-[10px] text-gray-500 bg-gray-50 p-2 rounded-lg border border-gray-100 space-y-0.5">
+                                    <p class="font-bold text-gray-700">寄送提醒：</p>
+                                    <p>▸ 禮品將依序安排寄出，若因資料錯誤或無人簽收退回恕不補寄。</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="p-4 bg-brand-bg rounded-2xl border border-brand/20 space-y-3">
+                            <div class="flex justify-between items-center text-xs border-b border-brand/10 pb-2">
+                                <span class="text-gray-500">${record.date}</span>
+                                <span class="text-brand font-bold">抽獎紀錄</span>
+                            </div>
+
+                            <div class="p-2.5 bg-white rounded-xl border border-brand/10 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fa-solid fa-ticket text-brand"></i>
+                                        <span class="text-xs font-bold text-gray-900">CAFE!N 美式咖啡買一送一券</span>
+                                    </div>
+                                    ${record.digitalRedeemed 
+                                        ? `<span class="text-[11px] font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-lg">已現場核銷</span>`
+                                        : `<button onclick="openRedeemModal('${record.id}', 'digital', '大直典華門市兌換碼 (${record.code})')" class="px-2.5 py-1 bg-brand-surface hover:bg-brand-bg text-brand-dark text-xs font-bold rounded-lg border border-brand/30 transition">現場核銷</button>`
+                                    }
+                                </div>
+
+                                <div class="bg-brand-bg p-2 rounded-lg flex items-center justify-between">
+                                    <code class="text-xs font-mono font-bold text-brand">${record.code}</code>
+                                </div>
+
+                                <div class="mt-2 text-[10px] text-gray-500 bg-gray-50 p-2 rounded-lg border border-gray-100 space-y-0.5">
+                                    <p class="font-bold text-gray-700">CAFE!N門市兌換說明：</p>
+                                    <p>✦ 僅限「CAFE!N 大直典華門市」現場兌換</p>
+                                    <p>✦ 本券適用於購買兩杯大杯(含)以上，且容量、冰熱皆一致之指定飲品，其中一杯由CAFE!N招待</p>
+                                    <p>✦ 本券為電子券面，實品以現場為主</p>
+                                    <p>✦ 兌換期間至2027/03/31 17:30</p>
+                                    <p>✦ 本公司保留修正、暫停或終止本活動之權利</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function reopenShippingModal(recordId) {
+            const record = gachaHistory.find(r => r.id === recordId);
+            if (!record) return;
+
+            toggleBackpack(false);
+            const prizeObj = getPrizeMeta(record.prizeId, record.prizeName);
+
+            setTimeout(() => {
+                displayResultModal(prizeObj, record.code);
+            }, 300);
+        }
+
+        function updateBackpackBadge() {
+            const badge = document.getElementById('backpackBadge');
+            if (gachaHistory.length > 0) {
+                badge.textContent = gachaHistory.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openRedeemModal(recordId, type, itemTitle) {
+            itemToRedeemId = { recordId, type };
+            
+            const modalTitle = 'CAFE!N門市工作人員核銷';
+            const noticeText = `請於門市營業時間向<strong class="text-brand-dark">「CAFE!N門市工作人員」</strong>出示本畫面<br><span class="text-red-500 font-bold">由門市人員點擊確認核銷</span>`;
+
+            const titleEl = document.querySelector('#redeemVerifyModal h3');
+            if (titleEl) titleEl.textContent = modalTitle;
+
+            document.getElementById('redeemItemTitle').textContent = itemTitle;
+            document.getElementById('redeemVerifyNotice').innerHTML = noticeText;
+            
+            const modal = document.getElementById('redeemVerifyModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        async function confirmRedeemAction() {
+            if (!itemToRedeemId || isSending) return;
+            isSending = true;
+            showToast('核銷中…', 'fa-circle-info');
+
+            try {
+                const data = await callApi('redeem');
+                if (!data.ok) throw new Error(data.message);
+                applyRecord(data.record);
+                renderBackpackList();
+                showToast('已完成現場工作人員核銷！', 'fa-circle-check');
+                closeModal('redeemVerifyModal');
+            } catch (err) {
+                showToast('核銷失敗，請再按一次', 'fa-triangle-exclamation');
+            } finally {
+                isSending = false;
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (id === 'redeemVerifyModal') {
+                    itemToRedeemId = null;
+                }
+            }, 200);
+        }
+
+        function showToast(msg, icon = 'fa-circle-check') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = msg;
+            toastIcon.className = `fa-solid ${icon} text-emerald-400 text-sm`;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
